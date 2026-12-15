@@ -250,10 +250,7 @@ func A() middleware.Registration { return nil }
 		t.Fatalf("expected WriteFile error")
 	}
 	// Render error when an identifier is invalid Go syntax.
-	if _, _, err := func() (bool, Manifest, error) {
-		_, err := Render(Manifest{Commands: []CommandEntry{{Category: "general", ImportPath: "x", FuncName: "bad func!"}}})
-		return false, Manifest{}, err
-	}(); err == nil {
+	if _, err := Render(Manifest{Commands: []CommandEntry{{Category: "general", ImportPath: "x", FuncName: "bad func!"}}}); err == nil {
 		t.Fatalf("expected format.Source error for invalid generated identifier")
 	}
 	// listGoSourceFiles on unreadable dir across all four discovery roots.

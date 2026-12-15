@@ -19,7 +19,7 @@ type recordedCall struct {
 	args []string
 }
 
-func newTestEnv(t *testing.T, execFn func(ctx context.Context, dir string, stdout, stderr io.Writer, name string, args ...string) error) (*Env, *bytes.Buffer, *bytes.Buffer) {
+func newTestEnv(t *testing.T, execFn func(ctx context.Context, dir string, stdout, stderr io.Writer, name string, args ...string) error) (*Env, *bytes.Buffer) {
 	t.Helper()
 	var stdout, stderr bytes.Buffer
 	root := t.TempDir()
@@ -32,14 +32,14 @@ func newTestEnv(t *testing.T, execFn func(ctx context.Context, dir string, stdou
 			return "/usr/bin/" + file, nil
 		},
 	}
-	return env, &stdout, &stderr
+	return env, &stdout
 }
 
 func TestCLIHelpVersionDoctorCleanAndGlobalFlags(t *testing.T) {
 	t.Parallel()
 
 	app := NewApp()
-	env, out, _ := newTestEnv(t, nil)
+	env, out := newTestEnv(t, nil)
 
 	// No args prints help.
 	if err := app.Execute(context.Background(), env, nil); err != nil || !strings.Contains(out.String(), "Astra Developer CLI") {
@@ -104,7 +104,7 @@ func TestCLIBuildRunFmtVetLintSecurityTestAndCheck(t *testing.T) {
 	var callsMu sync.Mutex
 	var calls []recordedCall
 	var fakeEnv *Env
-	fakeEnv, _, _ = newTestEnv(t, func(_ context.Context, dir string, stdout, _ io.Writer, name string, args ...string) error {
+	fakeEnv, _ = newTestEnv(t, func(_ context.Context, dir string, stdout, _ io.Writer, name string, args ...string) error {
 		callsMu.Lock()
 		calls = append(calls, recordedCall{name: name, args: args})
 		callsMu.Unlock()
@@ -157,7 +157,7 @@ func TestCLIBuildRunFmtVetLintSecurityTestAndCheck(t *testing.T) {
 	}
 
 	// fmt --check detects unformatted output.
-	envUnfmt, _, _ := newTestEnv(t, func(_ context.Context, _ string, stdout, _ io.Writer, _ string, _ ...string) error {
+	envUnfmt, _ := newTestEnv(t, func(_ context.Context, _ string, stdout, _ io.Writer, _ string, _ ...string) error {
 		_, _ = io.WriteString(stdout, "bad.go\n")
 		return nil
 	})
@@ -166,7 +166,7 @@ func TestCLIBuildRunFmtVetLintSecurityTestAndCheck(t *testing.T) {
 	}
 
 	// test --coverage fails when statements are uncovered or package missing.
-	envLowCov, _, _ := newTestEnv(t, func(_ context.Context, dir string, stdout, _ io.Writer, name string, args ...string) error {
+	envLowCov, _ := newTestEnv(t, func(_ context.Context, dir string, stdout, _ io.Writer, name string, args ...string) error {
 		if name == "go" && len(args) > 0 && args[0] == "test" {
 			_ = os.WriteFile(filepath.Join(dir, "coverage.out"), []byte("mode: atomic\ngithub.com/maybeizen/astra/internal/a/a.go:1.1,2.2 2 0\n"), 0o600)
 		}
@@ -180,7 +180,7 @@ func TestCLIBuildRunFmtVetLintSecurityTestAndCheck(t *testing.T) {
 	}
 
 	// Missing lint / security binaries fail cleanly.
-	envNoTools, _, _ := newTestEnv(t, nil)
+	envNoTools, _ := newTestEnv(t, nil)
 	envNoTools.LookPath = func(string) (string, error) { return "", errors.New("missing") }
 	if err := app.Execute(context.Background(), envNoTools, []string{"lint"}); err == nil {
 		t.Fatalf("expected missing golangci-lint error")
@@ -194,7 +194,7 @@ func TestCLINewGenerateRegistryCommandsAndConfig(t *testing.T) {
 	t.Parallel()
 
 	app := NewApp()
-	env, out, _ := newTestEnv(t, func(context.Context, string, io.Writer, io.Writer, string, ...string) error {
+	env, out := newTestEnv(t, func(context.Context, string, io.Writer, io.Writer, string, ...string) error {
 		return nil
 	})
 
@@ -304,7 +304,7 @@ func TestCLIErrorBranchesAndDefaults(t *testing.T) {
 	}
 
 	// Error branches for test, fmt, generate, new, registry, commands, clean.
-	envExecFail, _, _ := newTestEnv(t, func(context.Context, string, io.Writer, io.Writer, string, ...string) error {
+	envExecFail, _ := newTestEnv(t, func(context.Context, string, io.Writer, io.Writer, string, ...string) error {
 		return errors.New("exec fail")
 	})
 	if err := app.Execute(context.Background(), envExecFail, []string{"test"}); err == nil {
@@ -315,7 +315,7 @@ func TestCLIErrorBranchesAndDefaults(t *testing.T) {
 	}
 
 	// go list failure, coverage.AnalyzeFile failure, and cover -html failure.
-	envListFail, _, _ := newTestEnv(t, func(_ context.Context, _ string, _ io.Writer, _ io.Writer, _ string, args ...string) error {
+	envListFail, _ := newTestEnv(t, func(_ context.Context, _ string, _ io.Writer, _ io.Writer, _ string, args ...string) error {
 		if len(args) > 0 && args[0] == "list" {
 			return errors.New("list fail")
 		}
@@ -325,14 +325,14 @@ func TestCLIErrorBranchesAndDefaults(t *testing.T) {
 		t.Fatalf("expected go list error")
 	}
 
-	envNoProfile, _, _ := newTestEnv(t, func(context.Context, string, io.Writer, io.Writer, string, ...string) error {
+	envNoProfile, _ := newTestEnv(t, func(context.Context, string, io.Writer, io.Writer, string, ...string) error {
 		return nil
 	})
 	if err := app.Execute(context.Background(), envNoProfile, []string{"test", "--coverage"}); err == nil {
 		t.Fatalf("expected missing coverage.out error")
 	}
 
-	envHTMLFail, _, _ := newTestEnv(t, func(_ context.Context, dir string, stdout, _ io.Writer, _ string, args ...string) error {
+	envHTMLFail, _ := newTestEnv(t, func(_ context.Context, dir string, stdout, _ io.Writer, _ string, args ...string) error {
 		if len(args) > 0 && args[0] == "test" {
 			_ = os.WriteFile(filepath.Join(dir, "coverage.out"), []byte("mode: atomic\ngithub.com/maybeizen/astra/internal/a/a.go:1.1,2.2 1 1\n"), 0o600)
 		}
@@ -349,7 +349,7 @@ func TestCLIErrorBranchesAndDefaults(t *testing.T) {
 	}
 
 	// generate --check failure, registry discover/validate failure, commands discover failure, new scaffold/generate failure.
-	envBroken, _, _ := newTestEnv(t, nil)
+	envBroken, _ := newTestEnv(t, nil)
 	if err := app.Execute(context.Background(), envBroken, []string{"generate", "--check"}); err == nil {
 		t.Fatalf("expected stale generate --check error")
 	}

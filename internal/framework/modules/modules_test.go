@@ -20,9 +20,9 @@ type stubModule struct {
 	log         *[]string
 }
 
-func (s *stubModule) ID() string              { return s.id }
-func (s *stubModule) Metadata() Metadata      { return Metadata{Name: s.id, Version: "0.1.0"} }
-func (s *stubModule) Dependencies() []string  { return s.deps }
+func (s *stubModule) ID() string               { return s.id }
+func (s *stubModule) Metadata() Metadata       { return Metadata{Name: s.id, Version: "0.1.0"} }
+func (s *stubModule) Dependencies() []string   { return s.deps }
 func (s *stubModule) Intents() gateway.Intents { return s.intents }
 
 func (s *stubModule) Init(context.Context) error {

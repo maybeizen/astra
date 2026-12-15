@@ -97,7 +97,7 @@ func runSync(
 		_, _ = fmt.Fprintf(stderr, "client error: %v\n", err)
 		return 1
 	}
-	defer client.Close(context.Background())
+	defer client.Close(context.WithoutCancel(ctx))
 
 	plan, syncedCount, err := application.SyncCommands(ctx, client.Applications(), guildID, dryRun, yes)
 	if err != nil {

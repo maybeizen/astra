@@ -35,20 +35,20 @@ func (a *App) Run(ctx context.Context) error {
 
 	client, err := a.clientBuilder(a.cfg, a.logger, a.RequiredIntents(), listeners...)
 	if err != nil {
-		_ = a.shutdownModules(context.Background())
+		_ = a.shutdownModules(context.WithoutCancel(ctx))
 		return apperr.Wrap(apperr.CategoryExternalAPI, "initialize discord client", err)
 	}
 	a.client = client
 
 	if err := client.OpenGateway(runCtx); err != nil {
-		_ = a.shutdown(context.Background())
+		_ = a.shutdown(context.WithoutCancel(ctx))
 		return err
 	}
 
 	a.logger.InfoContext(runCtx, "astra started and awaiting shutdown signal")
 	<-runCtx.Done()
 
-	return a.shutdown(context.Background())
+	return a.shutdown(context.WithoutCancel(ctx))
 }
 
 // RunWithSignals runs Astra until SIGINT or SIGTERM is received or parentCtx is canceled.

@@ -74,10 +74,10 @@ type testModule struct {
 	shutdownErr error
 }
 
-func (m *testModule) ID() string              { return m.id }
+func (m *testModule) ID() string                 { return m.id }
 func (m *testModule) Metadata() modules.Metadata { return modules.Metadata{Name: m.id} }
-func (m *testModule) Dependencies() []string  { return m.deps }
-func (m *testModule) Intents() gateway.Intents { return gateway.IntentGuilds }
+func (m *testModule) Dependencies() []string     { return m.deps }
+func (m *testModule) Intents() gateway.Intents   { return gateway.IntentGuilds }
 func (m *testModule) Init(context.Context) error {
 	return m.initErr
 }

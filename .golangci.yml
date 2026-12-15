@@ -20,6 +20,8 @@ linters:
     - unparam
     - wastedassign
   settings:
+    exhaustive:
+      default-signifies-exhaustive: true
     gosec:
       excludes:
         - G204 # Subprocess execution in astra-cli uses explicit argument slices without shell interpolation
@@ -35,6 +37,11 @@ linters:
           disabled: false
         - name: context-as-argument
           disabled: false
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters:
+          - gosec
 
 formatters:
   enable:
