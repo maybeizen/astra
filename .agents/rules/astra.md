@@ -1,8 +1,13 @@
+---
+trigger: always_on
+description: Permanent engineering, Git, Go, architecture, testing, documentation, and security rules for Astra.
+---
+
 # Astra — Permanent Agent & Development Rules
 
 This document defines permanent, non-negotiable engineering rules for all coding agents and contributors working in `github.com/maybeizen/astra`.
 
-> **Mandatory First Step**: Before starting any implementation work, read [`AGENT.md`](./AGENT.md) to understand the current architecture, conventions, implemented systems, and pending work.
+> **Mandatory First Step**: Before starting any implementation work, read [`AGENT.md`](../../AGENT.md) to understand the current architecture, conventions, implemented systems, and pending work.
 
 ---
 

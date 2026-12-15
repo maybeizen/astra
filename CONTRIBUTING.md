@@ -25,4 +25,4 @@ Specifically:
 - First-party executable Go code maintains **100% statement coverage**.
 - `AGENT.md` is updated to reflect any architectural, framework, or CLI changes.
 
-See [`AGENTS.md`](./AGENTS.md) for permanent engineering rules and [`AGENT.md`](./AGENT.md) for the current technical reference.
+See [`.agents/rules/astra.md`](./.agents/rules/astra.md) for permanent engineering rules and [`AGENT.md`](./AGENT.md) for the current technical reference.

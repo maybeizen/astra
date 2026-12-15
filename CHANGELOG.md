@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Initial repository infrastructure, permanent agent rules (`AGENTS.md`), living technical reference (`AGENT.md`), and documentation templates.
+- Initial repository infrastructure, permanent agent rules (`.agents/rules/astra.md`), living technical reference (`AGENT.md`), and documentation templates.
 - Core application foundation: typed environment configuration, structured `log/slog` logging, controlled application lifecycle, Disgo integration, and interaction response management.
 - Internal modular framework: custom command registry and router, typed event dispatcher with descending numeric ordering, scoped pre-execution middleware pipeline (Global -> Category -> Command), and module lifecycle manager.
 - Custom `astra-cli` developer tool with task runner, code scaffolding, AST-based compile-time registry generator, command synchronization, and strict 100% statement coverage enforcement.
