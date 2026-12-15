@@ -1,0 +1,27 @@
+{
+  "name": "astra",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A modular, open-source Discord bot written in Go.",
+  "scripts": {
+    "build": "go run ./cmd/astra-cli build --target bot",
+    "build:cli": "go run ./cmd/astra-cli build --target cli",
+    "build:all": "go run ./cmd/astra-cli build --parallel",
+    "start": "go run ./cmd/astra",
+    "cli": "go run ./cmd/astra-cli",
+    "dev": "go run ./cmd/astra-cli run",
+    "test": "go run ./cmd/astra-cli test",
+    "test:race": "go run ./cmd/astra-cli test --race",
+    "test:coverage": "go run ./cmd/astra-cli test --coverage",
+    "lint": "go run ./cmd/astra-cli lint",
+    "fmt": "go run ./cmd/astra-cli fmt",
+    "fmt:check": "go run ./cmd/astra-cli fmt --check",
+    "vet": "go run ./cmd/astra-cli vet",
+    "security": "go run ./cmd/astra-cli security",
+    "generate": "go run ./cmd/astra-cli generate",
+    "generate:check": "go run ./cmd/astra-cli generate --check",
+    "check": "go run ./cmd/astra-cli check",
+    "doctor": "go run ./cmd/astra-cli doctor",
+    "clean": "go run ./cmd/astra-cli clean"
+  }
+}
