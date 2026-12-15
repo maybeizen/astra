@@ -72,8 +72,6 @@ func TestRunSequentialAndParallel(t *testing.T) {
 }
 
 func TestExecCommandFindRootAndExitCode(t *testing.T) {
-	t.Parallel()
-
 	var stdout, stderr bytes.Buffer
 	if err := ExecCommand(context.Background(), t.TempDir(), &stdout, &stderr, "go", "version"); err != nil {
 		t.Fatalf("ExecCommand(go version) error: %v", err)

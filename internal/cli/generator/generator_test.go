@@ -123,8 +123,6 @@ func Audit() modules.Module { return nil }
 }
 
 func TestDiscoverValidationErrors(t *testing.T) {
-	t.Parallel()
-
 	// 1. Duplicate command constructor.
 	r1 := t.TempDir()
 	writeFile(t, filepath.Join(r1, "internal/commands/general/a.go"), `package general; func Ping() commands.Command { return nil }`)
