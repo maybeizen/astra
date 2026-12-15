@@ -137,7 +137,7 @@ Repository maintainers should configure branch protection rules for `main` in Gi
 
 ## Contributing
 
-See [`CONTRIBUTING.md`](./CONTRIBUTING.md) and [`.agents/rules/astra.md`](./.agents/rules/astra.md).
+See [`CONTRIBUTING.md`](./CONTRIBUTING.md) and [`.agents/rules/`](./.agents/rules/).
 
 ## License
 
